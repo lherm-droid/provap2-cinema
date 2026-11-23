@@ -1,10 +1,10 @@
 package br.edu.fiec.provap2_cinema.model.entity;
 
-import lombok.Data;
+import br.edu.fiec.provap2_cinema.model.dto.SessaoDTO;
 import jakarta.persistence.*;
-import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
-import jakarta.persistence.Entity;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @Entity
@@ -13,4 +13,26 @@ import jakarta.persistence.Entity;
 @Table(name = "sessao")
 public class SessaoEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer sessaoId;
+
+    @Column(nullable = false)
+    private Integer filmeId;
+
+    @Column(nullable = false)
+    private Integer salaId;
+
+    @Column(nullable = false)
+    private String horario;
+
+    public SessaoEntity(SessaoDTO sessaoDTO) {
+        atualizarCom(sessaoDTO);
+    }
+
+    public void atualizarCom(SessaoDTO sessaoDTO) {
+        setFilmeId(sessaoDTO.getFilmeId());
+        setSalaId(sessaoDTO.getSalaId());
+        setHorario(sessaoDTO.getHorario());
+    }
 }

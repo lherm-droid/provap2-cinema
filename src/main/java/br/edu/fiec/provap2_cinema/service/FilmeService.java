@@ -1,22 +1,25 @@
 package br.edu.fiec.provap2_cinema.service;
 
+import br.edu.fiec.provap2_cinema.model.dto.FilmeDTO;
 import br.edu.fiec.provap2_cinema.model.entity.FilmeEntity;
 import br.edu.fiec.provap2_cinema.repository.FilmeRepository;
-import br.edu.fiec.provap2_cinema.model.dto.FilmeDTO;
-import lombok.AllArgsConstructor;
+import br.edu.fiec.provap2_cinema.repository.SessaoRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class FilmeService {
 
     private final FilmeRepository filmeRepository;
+    private final SessaoRepository sessaoRepository;
 
-
-    public void createFilme(FilmeDTO filmeDTO) {
-        filmeRepository.save(new FilmeEntity(filmeDTO));
+    public FilmeEntity createFilme(FilmeDTO filmeDTO) {
+        return filmeRepository.save(new FilmeEntity(filmeDTO));
     }
 
     public List<FilmeEntity> getAllFilmes() {
@@ -24,29 +27,31 @@ public class FilmeService {
     }
 
     public FilmeEntity getFilmeById(Integer id) {
-        return filmeRepository.findById(id).orElse(null);
+        return filmeRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Filme não encontrado"));
     }
 
     public List<FilmeEntity> findAllByTitulo(String titulo) {
-        return filmeRepository.findAllByTituloContains(titulo);
+        return filmeRepository.findAllByTituloContainingIgnoreCase(titulo);
     }
 
     public List<FilmeEntity> findAllByGenero(String genero) {
-        return filmeRepository.findAllByGenero(genero);
+        return filmeRepository.findAllByGeneroIgnoreCase(genero);
     }
 
-    public void updateFilmeById (Integer id, FilmeDTO filmeDTO) {
-        FilmeEntity filmeEntity = filmeRepository.findById(id).orElse(null);
+    public FilmeEntity updateFilmeById(Integer id, FilmeDTO filmeDTO) {
+        FilmeEntity filmeEntity = getFilmeById(id);
+        filmeEntity.atualizarCom(filmeDTO);
+        return filmeRepository.save(filmeEntity);
+    }
 
-        if (filmeEntity != null) {
-            filmeEntity.setTitulo(filmeDTO.getTitulo());
-            filmeEntity.setGenero(filmeDTO.getGenero());
-            filmeEntity.setDuracaoEmMinutos(filmeDTO.getDuracaoEmMinutos());
-            filmeEntity.setClassificacao(filmeDTO.getClassificacao());
+    public void deleteFilmeById(Integer id) {
+        FilmeEntity filmeEntity = getFilmeById(id);
+
+        if (sessaoRepository.existsByFilmeId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Filme possui sessões cadastradas");
         }
-    }
 
-    public void deleteFilmeById (Integer id) {
-        filmeRepository.deleteById(id);
+        filmeRepository.delete(filmeEntity);
     }
 }

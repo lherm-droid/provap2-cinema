@@ -10,11 +10,11 @@ import lombok.NoArgsConstructor;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "Filme")
+@Table(name = "filme")
 public class FilmeEntity {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(nullable = false)
@@ -29,8 +29,11 @@ public class FilmeEntity {
     @Column(nullable = false)
     private String classificacao;
 
-    public FilmeEntity (FilmeDTO filmeDTO) {
+    public FilmeEntity(FilmeDTO filmeDTO) {
+        atualizarCom(filmeDTO);
+    }
 
+    public void atualizarCom(FilmeDTO filmeDTO) {
         setTitulo(filmeDTO.getTitulo());
         setGenero(filmeDTO.getGenero());
         setDuracaoEmMinutos(filmeDTO.getDuracaoEmMinutos());

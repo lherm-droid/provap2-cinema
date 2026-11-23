@@ -9,8 +9,7 @@ import java.util.List;
 @Repository
 public interface FilmeRepository extends JpaRepository<FilmeEntity, Integer> {
 
-    List<FilmeEntity> findAllByTituloContains(String titulo);
+    List<FilmeEntity> findAllByTituloContainingIgnoreCase(String titulo);
 
-    List<FilmeEntity> findAllByGenero(String genero);
-
+    List<FilmeEntity> findAllByGeneroIgnoreCase(String genero);
 }
