@@ -7,7 +7,7 @@ import br.edu.fiec.provap2_cinema.repository.FilmeRepository;
 import br.edu.fiec.provap2_cinema.repository.IngressoRepository;
 import br.edu.fiec.provap2_cinema.repository.SalaRepository;
 import br.edu.fiec.provap2_cinema.repository.SessaoRepository;
-import lombok.RequiredArgsConstructor;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class SessaoService {
 
     private final SessaoRepository sessaoRepository;
@@ -24,6 +24,7 @@ public class SessaoService {
     private final IngressoRepository ingressoRepository;
 
     public SessaoEntity createSessao(SessaoDTO sessaoDTO) {
+        sessaoDTO.validar();
         validarFilmeESala(sessaoDTO);
         return sessaoRepository.save(new SessaoEntity(sessaoDTO));
     }
@@ -38,6 +39,7 @@ public class SessaoService {
     }
 
     public SessaoEntity updateSessaoById(Integer id, SessaoDTO sessaoDTO) {
+        sessaoDTO.validar();
         SessaoEntity sessaoEntity = getSessaoById(id);
         validarFilmeESala(sessaoDTO);
         sessaoEntity.atualizarCom(sessaoDTO);
