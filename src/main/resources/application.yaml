@@ -2,7 +2,7 @@ spring:
   application:
     name: provap2-cinema
   datasource:
-    url: jdbc:mysql://localhost:3306/cineminha?createDatabaseIfNotExist=true
+    url: jdbc:mysql://localhost:3310/cineminha?createDatabaseIfNotExist=true
     username: root
     password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver

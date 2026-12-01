@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 public class SessaoEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Integer sessaoId;
 
     @Column(nullable = false)

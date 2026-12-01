@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 public class IngressoEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Integer id;
 
     @Column(nullable = false)
@@ -25,7 +25,7 @@ public class IngressoEntity {
     @Column(nullable = false)
     private Integer sessaoId;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(nullable = false)
     private BigDecimal preco;
 
     public IngressoEntity(IngressoDTO ingressoDTO) {

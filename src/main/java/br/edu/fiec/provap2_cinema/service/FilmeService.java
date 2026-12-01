@@ -4,7 +4,7 @@ import br.edu.fiec.provap2_cinema.model.dto.FilmeDTO;
 import br.edu.fiec.provap2_cinema.model.entity.FilmeEntity;
 import br.edu.fiec.provap2_cinema.repository.FilmeRepository;
 import br.edu.fiec.provap2_cinema.repository.SessaoRepository;
-import lombok.RequiredArgsConstructor;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -12,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class FilmeService {
 
     private final FilmeRepository filmeRepository;

@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 public class FilmeEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Integer id;
 
     @Column(nullable = false)
@@ -32,6 +32,7 @@ public class FilmeEntity {
     public FilmeEntity(FilmeDTO filmeDTO) {
         atualizarCom(filmeDTO);
     }
+
 
     public void atualizarCom(FilmeDTO filmeDTO) {
         setTitulo(filmeDTO.getTitulo());
