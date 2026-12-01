@@ -7,7 +7,7 @@ import br.edu.fiec.provap2_cinema.model.entity.SessaoEntity;
 import br.edu.fiec.provap2_cinema.repository.IngressoRepository;
 import br.edu.fiec.provap2_cinema.repository.SalaRepository;
 import br.edu.fiec.provap2_cinema.repository.SessaoRepository;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class IngressoService {
 
     private final IngressoRepository ingressoRepository;
@@ -23,7 +23,6 @@ public class IngressoService {
     private final SalaRepository salaRepository;
 
     public IngressoEntity createIngresso(IngressoDTO ingressoDTO) {
-        ingressoDTO.validar();
         validarSessaoComVaga(ingressoDTO.getSessaoId());
         return ingressoRepository.save(new IngressoEntity(ingressoDTO));
     }
@@ -46,7 +45,6 @@ public class IngressoService {
     }
 
     public IngressoEntity updateIngressoById(Integer id, IngressoDTO ingressoDTO) {
-        ingressoDTO.validar();
         IngressoEntity ingressoEntity = getIngressoById(id);
 
         // Só precisa checar vaga se o ingresso estiver mudando de sessão
